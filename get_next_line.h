@@ -1,21 +1,20 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   get_next_line.h                                               :+:      :+:    :+:    */
-/*                                                               +:+ +:+         +:+      */
-/*   By: azdursun <azdursun@student.42istanbul.com.tr>         +#+  +:+       +#+         */
-/*                                                           +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/11 21:55:08 by azdursun                     #+#    #+#              */
-/*   Updated: 2026/09/11 21:55:08 by azdursun                    ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.h                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: azdursun <azdursun@student.42istanbul.com  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/19 23:07:17 by azdursun          #+#    #+#             */
+/*   Updated: 2026/09/19 23:07:21 by azdursun         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
 # include <stdlib.h>
 # include <unistd.h>
-# include <stddef.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 4096
@@ -23,9 +22,9 @@
 
 typedef struct s_stash
 {
-    char	*data;
-	int	read_pos;
-	int	read_end;
+	char	*data;
+	int		read_pos;
+	int		read_end;
 }	t_stash;
 
 char	*get_next_line(int fd);

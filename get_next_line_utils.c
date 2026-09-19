@@ -1,19 +1,17 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   get_next_line_utils.c                                         :+:      :+:    :+:    */
-/*                                                               +:+ +:+         +:+      */
-/*   By: azdursun <azdursun@student.42istanbul.com.tr>         +#+  +:+       +#+         */
-/*                                                           +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/11 22:09:21 by azdursun                     #+#    #+#              */
-/*   Updated: 2026/09/11 22:09:21 by azdursun                    ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: azdursun <azdursun@student.42istanbul.com  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/19 23:08:37 by azdursun          #+#    #+#             */
+/*   Updated: 2026/09/19 23:08:42 by azdursun         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "get_next_line.h"
 
-// Return any string's size, if giving NULL doesn't fail,it return zero (0).
-// this is important cause we first call gnl_extend, line is NULL.
 size_t	gnl_strlen(const char *str)
 {
 	size_t	index;
@@ -28,7 +26,7 @@ size_t	gnl_strlen(const char *str)
 
 void	gnl_copy(char *dest, const char *src, size_t count)
 {
-	size_t index;
+	size_t	index;
 
 	index = 0;
 	while (index < count)
@@ -45,10 +43,10 @@ char	*gnl_extend(char *line, const char *chunk, size_t count)
 
 	held = gnl_strlen(line);
 	merged = malloc(held + count + 1);
-	if(!merged)
+	if (!merged)
 	{
 		free(line);
-		return(NULL);
+		return (NULL);
 	}
 	gnl_copy(merged, line, held);
 	gnl_copy(merged + held, chunk, count);
@@ -63,13 +61,13 @@ size_t	gnl_span(t_stash *stash, int *has_break)
 
 	cursor = stash -> read_pos;
 	*has_break = 0;
-	while(cursor < stash -> read_end && *has_break == 0)
+	while (cursor < stash -> read_end && *has_break == 0)
 	{
 		if (stash -> data[cursor] == '\n')
 			*has_break = 1;
 		cursor++;
 	}
-	return((size_t)(cursor - stash -> read_pos));
+	return ((size_t)(cursor - stash -> read_pos));
 }
 
 void	gnl_clear(t_stash *stash)
