@@ -59,21 +59,21 @@ size_t	gnl_span(t_stash *stash, int *has_break)
 {
 	int	cursor;
 
-	cursor = stash -> read_pos;
+	cursor = stash->read_pos;
 	*has_break = 0;
-	while (cursor < stash -> read_end && *has_break == 0)
+	while (cursor < stash->read_end && *has_break == 0)
 	{
-		if (stash -> data[cursor] == '\n')
+		if (stash->data[cursor] == '\n')
 			*has_break = 1;
 		cursor++;
 	}
-	return ((size_t)(cursor - stash -> read_pos));
+	return ((size_t)(cursor - stash->read_pos));
 }
 
 void	gnl_clear(t_stash *stash)
 {
-	free(stash -> data);
-	stash -> data = NULL;
-	stash -> read_pos = 0;
-	stash -> read_end = 0;
+	free(stash->data);
+	stash->data = NULL;
+	stash->read_pos = 0;
+	stash->read_end = 0;
 }

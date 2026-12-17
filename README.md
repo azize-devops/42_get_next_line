@@ -1,8 +1,26 @@
 *This project has been created as part of the 42 curriculum by azdursun.*
 
-# get_next_line
+<div align="center">
 
-## Description
+# 📄 get_next_line
+
+**Read a file descriptor one line at a time**
+
+![Language](https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c&logoColor=white)
+![School](https://img.shields.io/badge/42-Istanbul-000000?style=flat-square&logo=42&logoColor=white)
+![Norm](https://img.shields.io/badge/norminette-passing-success?style=flat-square)
+![Bonus](https://img.shields.io/badge/bonus-multiple%20fds-blueviolet?style=flat-square)
+
+[Description](#-description) •
+[Instructions](#-instructions) •
+[Algorithm](#-algorithm) •
+[Resources](#-resources)
+
+</div>
+
+---
+
+## 📖 Description
 
 `get_next_line` is a C function that reads from a file descriptor and returns **one line per call**. Calling it repeatedly (for example in a loop) lets you walk through a file, the standard input, a pipe, or any other readable file descriptor line by line.
 
@@ -29,7 +47,14 @@ The **bonus** part extends the function so that it can handle **multiple file de
 | `get_next_line_utils_bonus.c` | Helpers for the bonus version |
 | `get_next_line_bonus.h` | Bonus prototypes and the extended `t_stash` structure |
 
-## Instructions
+---
+
+## 🚀 Instructions
+
+```bash
+git clone https://github.com/azize-devops/42_get_next_line.git
+cd 42_get_next_line
+```
 
 ### Compilation
 
@@ -92,7 +117,9 @@ cat file.txt | ./a.out
 - Bonus: alternate calls between several fds.
 - Memory: `valgrind --leak-check=full ./a.out`.
 
-## Algorithm
+---
+
+## 🛠 Algorithm
 
 ### Data structure
 
@@ -153,7 +180,9 @@ typedef struct s_stash
 - **Linked list for the bonus.** A list grows only with the fds actually in use. Unlike an array indexed by fd (e.g. `OPEN_MAX` entries), it does not depend on a fixed maximum fd value and uses a single static pointer, as required.
 - **Known trade-off.** The line is rebuilt with `gnl_extend` each time a new chunk is appended. With a very small `BUFFER_SIZE` (e.g. `1`) and very long lines, this costs extra copying. It keeps the code short and easy to reason about, and remains correct for every buffer size.
 
-## Resources
+---
+
+## 📚 Resources
 
 - `man 2 read`, `man 3 malloc`, `man 3 free`, `man 2 open`
 - [Static variables in C – GeeksforGeeks](https://www.geeksforgeeks.org/static-variables-in-c/)
@@ -167,7 +196,7 @@ typedef struct s_stash
 
 ### Use of AI
 
-AI (Claude) was used as a support tool for the following tasks:
+AI was used as a support tool for the following tasks:
 
 - **Norm fixes:** explaining the `MISALIGNED_VAR_DECL` norminette errors in `get_next_line.c` and `get_next_line.h` and how to align variable declarations with tabs.
 - **Documentation:** drafting and structuring this README (layout, algorithm explanation), which was then reviewed and adapted.
